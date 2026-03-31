@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0A0A0F;
+  --color-bg-card: #141419;
+  --color-bg-card-hover: #1A1A22;
+  --color-bg-input: #1E1E28;
+  --color-border: #2A2A35;
+  --color-accent: #E8A838;
+  --color-accent-dim: #B8842A;
+  --color-info: #2E5090;
+  --color-info-light: #4A70B0;
+  --color-text-primary: #F0F0F0;
+  --color-text-secondary: #9A9AB0;
+  --color-text-ghost: #555568;
+  --color-success: #34C759;
+  --color-danger: #FF453A;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  font-size: 16px;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+.smooth-scroll {
+  -webkit-overflow-scrolling: touch;
+}

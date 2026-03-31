@@ -1,0 +1,49 @@
+import { useState } from 'react';
+import BottomNav from './components/layout/BottomNav';
+import TodayPage from './components/today/TodayPage';
+import ProgramPage from './components/program/ProgramPage';
+import ProgressPage from './components/progress/ProgressPage';
+import MorePage from './components/more/MorePage';
+import { useAppData } from './hooks/useAppData';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('today');
+  const {
+    data,
+    updateSettings,
+    saveWorkoutLog,
+    saveBodyMetrics,
+    saveOneRepMax,
+    saveWeeklyChecklist,
+    exportData,
+    importData,
+    clearData,
+  } = useAppData();
+
+  return (
+    <div className="relative h-full w-full bg-bg-primary">
+      {activeTab === 'today' && (
+        <TodayPage appData={data} onSaveWorkoutLog={saveWorkoutLog} />
+      )}
+      {activeTab === 'program' && <ProgramPage />}
+      {activeTab === 'progress' && (
+        <ProgressPage
+          appData={data}
+          onSaveBodyMetrics={saveBodyMetrics}
+          onSaveOneRepMax={saveOneRepMax}
+        />
+      )}
+      {activeTab === 'more' && (
+        <MorePage
+          appData={data}
+          onUpdateSettings={updateSettings}
+          onSaveChecklist={saveWeeklyChecklist}
+          onExportData={exportData}
+          onImportData={importData}
+          onClearData={clearData}
+        />
+      )}
+      <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
+    </div>
+  );
+}
