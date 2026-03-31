@@ -3,6 +3,7 @@ import BottomNav from './components/layout/BottomNav';
 import TodayPage from './components/today/TodayPage';
 import ProgramPage from './components/program/ProgramPage';
 import ProgressPage from './components/progress/ProgressPage';
+import FoodTrackerPage from './components/food/FoodTrackerPage';
 import MorePage from './components/more/MorePage';
 import { useAppData } from './hooks/useAppData';
 
@@ -12,6 +13,7 @@ export default function App() {
     data,
     updateSettings,
     saveWorkoutLog,
+    saveFoodLog,
     saveBodyMetrics,
     saveOneRepMax,
     saveWeeklyChecklist,
@@ -26,6 +28,9 @@ export default function App() {
         <TodayPage appData={data} onSaveWorkoutLog={saveWorkoutLog} />
       )}
       {activeTab === 'program' && <ProgramPage />}
+      {activeTab === 'food' && (
+        <FoodTrackerPage appData={data} onSaveFoodLog={saveFoodLog} />
+      )}
       {activeTab === 'progress' && (
         <ProgressPage
           appData={data}

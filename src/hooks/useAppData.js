@@ -9,6 +9,7 @@ const DEFAULT_DATA = {
     units: 'lbs',
   },
   workoutLogs: {},
+  foodLog: {},
   bodyMetrics: {},
   oneRepMaxes: {},
   weeklyChecklist: {},
@@ -60,6 +61,13 @@ export function useAppData() {
     updateData((prev) => ({
       ...prev,
       workoutLogs: { ...prev.workoutLogs, [dateStr]: log },
+    }));
+  }, [updateData]);
+
+  const saveFoodLog = useCallback((dateStr, log) => {
+    updateData((prev) => ({
+      ...prev,
+      foodLog: { ...prev.foodLog, [dateStr]: log },
     }));
   }, [updateData]);
 
@@ -129,6 +137,7 @@ export function useAppData() {
     updateData,
     updateSettings,
     saveWorkoutLog,
+    saveFoodLog,
     saveBodyMetrics,
     saveOneRepMax,
     saveWeeklyChecklist,

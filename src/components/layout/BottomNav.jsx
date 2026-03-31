@@ -1,8 +1,9 @@
-import { Calendar, BookOpen, TrendingUp, MoreHorizontal } from 'lucide-react';
+import { Calendar, BookOpen, TrendingUp, UtensilsCrossed, MoreHorizontal } from 'lucide-react';
 
 const TABS = [
   { id: 'today', label: 'Today', icon: Calendar },
   { id: 'program', label: 'Program', icon: BookOpen },
+  { id: 'food', label: 'Food', icon: UtensilsCrossed },
   { id: 'progress', label: 'Progress', icon: TrendingUp },
   { id: 'more', label: 'More', icon: MoreHorizontal },
 ];
