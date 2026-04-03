@@ -1,31 +1,49 @@
 import { useMemo } from 'react';
 import { SCHEDULE } from '../data/programData';
 
+// Map JS getDay() (0=Sun) to SCHEDULE index (0=Mon, 6=Sun)
+function calendarDayToScheduleIndex(jsDay) {
+  return jsDay === 0 ? 6 : jsDay - 1;
+}
+
 export function useProgramSchedule(programStartDate) {
   return useMemo(() => {
     const start = new Date(programStartDate + 'T00:00:00');
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
+    // Use actual calendar day of the week for workout selection
+    const dayInWeek = calendarDayToScheduleIndex(today.getDay());
+
+    // Use start date only to determine which cycle/week we're in
     const diffTime = today.getTime() - start.getTime();
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    // Find which Monday starts the current week
+    const daysSinceMonday = dayInWeek; // 0=Mon already
+    const currentMonday = new Date(today);
+    currentMonday.setDate(currentMonday.getDate() - daysSinceMonday);
+    const startMonday = new Date(start);
+    const startDow = calendarDayToScheduleIndex(start.getDay());
+    startMonday.setDate(startMonday.getDate() - startDow);
+
+    const weeksDiff = Math.floor((currentMonday.getTime() - startMonday.getTime()) / (1000 * 60 * 60 * 24 * 7));
 
     if (diffDays < 0) {
       return {
         currentWeek: 1,
         currentCycle: 1,
-        currentDayIndex: 0,
-        dayInfo: SCHEDULE[0],
-        isRestDay: false,
+        weekInCycle: 1,
+        currentDayIndex: dayInWeek,
+        dayInfo: SCHEDULE[dayInWeek],
+        isRestDay: dayInWeek === 6,
         isDeloadWeek: false,
         totalDays: diffDays,
         programStarted: false,
       };
     }
 
-    const totalWeeks = Math.floor(diffDays / 7);
-    const dayInWeek = diffDays % 7;
-    const weekInProgram = (totalWeeks % 12) + 1;
+    const weekInProgram = (weeksDiff % 12) + 1;
 
     let cycle, weekInCycle;
     if (weekInProgram <= 4) {
@@ -68,9 +86,19 @@ export function getScheduleForDate(programStartDate, targetDate) {
 
   if (diffDays < 0) return null;
 
-  const totalWeeks = Math.floor(diffDays / 7);
-  const dayInWeek = diffDays % 7;
-  const weekInProgram = (totalWeeks % 12) + 1;
+  // Use actual calendar day for workout selection
+  const dayInWeek = calendarDayToScheduleIndex(target.getDay());
+
+  // Calculate week based on Monday-aligned weeks from start
+  const daysSinceMonday = dayInWeek;
+  const targetMonday = new Date(target);
+  targetMonday.setDate(targetMonday.getDate() - daysSinceMonday);
+  const startMonday = new Date(start);
+  const startDow = calendarDayToScheduleIndex(start.getDay());
+  startMonday.setDate(startMonday.getDate() - startDow);
+
+  const weeksDiff = Math.floor((targetMonday.getTime() - startMonday.getTime()) / (1000 * 60 * 60 * 24 * 7));
+  const weekInProgram = (weeksDiff % 12) + 1;
 
   let cycle;
   if (weekInProgram <= 4) cycle = 1;
