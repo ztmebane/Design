@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Forged Steel depth layers */
+  --color-void: #06080C;
+  --color-surface: #0D1117;
+  --color-elevated: #161B22;
+  --color-raised: #1C2333;
+  --color-hover: #252D3B;
+
+  /* Accent */
+  --color-accent: #E8A838;
+  --color-accent-dim: #B8842A;
+
+  /* Text hierarchy */
+  --color-primary: #F0F0F5;
+  --color-secondary: #8B8FA3;
+  --color-tertiary: #555568;
+
+  /* Semantic */
+  --color-info: #2E5090;
+  --color-info-light: #4A70B0;
+  --color-success: #34C759;
+  --color-danger: #FF453A;
+
+  /* Macro colors */
+  --color-macro-protein: #58A6FF;
+  --color-macro-carbs: #E8A838;
+  --color-macro-fat: #F47067;
+
+  /* Borders */
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-medium: rgba(255, 255, 255, 0.10);
+
+  /* Legacy aliases for backward compat */
+  --color-bg-primary: #06080C;
+  --color-bg-card: #0D1117;
+  --color-bg-card-hover: #161B22;
+  --color-bg-input: #1C2333;
+  --color-border: #252D3B;
+  --color-text-primary: #F0F0F5;
+  --color-text-secondary: #8B8FA3;
+  --color-text-ghost: #555568;
+
+  /* Font families */
+  --font-display: 'Barlow Condensed', 'SF Pro Display', system-ui, sans-serif;
+  --font-body: 'Barlow', 'SF Pro Text', -apple-system, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: var(--color-void);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  font-size: 16px;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+.smooth-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.card-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.accent-glow {
+  box-shadow:
+    0 0 20px rgba(232, 168, 56, 0.15),
+    0 0 40px rgba(232, 168, 56, 0.05);
+}
+
+.input-focus-glow:focus {
+  box-shadow:
+    0 0 0 1px rgba(232, 168, 56, 0.5),
+    0 0 8px rgba(232, 168, 56, 0.15);
+}
+
+@keyframes checkPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes timerFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-check-pop {
+  animation: checkPop 0.3s ease-out;
+}
+
+.page-enter {
+  animation: fadeSlideIn 0.25s ease-out;
+}
