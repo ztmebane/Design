@@ -26,65 +26,68 @@ function SessionEntry({ dateStr, log }) {
   }, [dateStr]);
 
   return (
-    <div className="bg-bg-card rounded-xl overflow-hidden">
+    <div
+      className="overflow-hidden rounded-lg card-shadow"
+      style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-subtle)' }}
+    >
       <button
         onClick={() => setExpanded(!expanded)}
         className="w-full flex items-center justify-between p-4"
       >
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-text-primary font-medium text-sm">{formattedDate}</span>
+            <span className="font-body text-sm font-semibold" style={{ color: '#F0F0F5' }}>{formattedDate}</span>
             {log.dayKey && (
-              <span className="text-text-secondary text-xs bg-bg-primary px-2 py-0.5 rounded-full">
+              <span
+                className="font-display rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+                style={{ color: '#8B8FA3', background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)' }}
+              >
                 {log.dayKey}
               </span>
             )}
           </div>
           <div className="flex items-center gap-2 mt-1">
             {(log.cycle || log.week) && (
-              <span className="text-accent text-xs font-medium">
+              <span className="font-mono text-xs font-medium" style={{ color: '#E8A838' }}>
                 {log.cycle}{log.week ? ` / Wk ${log.week}` : ''}
               </span>
             )}
-            <span className="text-text-secondary text-xs">
-              {totalVolume.toLocaleString()} lbs volume
+            <span className="font-mono text-xs" style={{ color: '#555568' }}>
+              {totalVolume.toLocaleString()} lbs
             </span>
           </div>
         </div>
-        <div className="flex-shrink-0">
-          {expanded ? (
-            <ChevronUp size={18} className="text-text-secondary" />
-          ) : (
-            <ChevronDown size={18} className="text-text-secondary" />
-          )}
-        </div>
+        {expanded
+          ? <ChevronUp size={18} style={{ color: '#555568' }} />
+          : <ChevronDown size={18} style={{ color: '#555568' }} />
+        }
       </button>
 
       {expanded && (
-        <div className="px-4 pb-4 space-y-3">
+        <div className="px-4 pb-4 space-y-3" style={{ borderTop: '1px solid var(--color-border-subtle)' }}>
           {(log.exercises || []).map((ex, i) => {
             const completedSets = (ex.sets || []).filter((s) => s.completed);
             if (completedSets.length === 0) return null;
             return (
-              <div key={i} className="space-y-1">
-                <p className="text-text-primary text-sm font-medium">{ex.name}</p>
-                <div className="flex flex-wrap gap-2">
+              <div key={i} className="space-y-1 pt-2">
+                <p className="text-sm font-semibold" style={{ color: '#F0F0F5' }}>{ex.name}</p>
+                <div className="flex flex-wrap gap-1.5">
                   {completedSets.map((set, j) => (
                     <span
                       key={j}
-                      className="text-text-secondary text-xs bg-bg-primary px-2 py-1 rounded-md"
+                      className="font-mono rounded px-2 py-1 text-[10px] font-bold tabular-nums"
+                      style={{ color: '#8B8FA3', background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)' }}
                     >
-                      {set.weight || 0} × {set.reps || 0}
+                      {set.weight || 0} x {set.reps || 0}
                     </span>
                   ))}
                 </div>
               </div>
             );
           })}
-
           {log.completedAt && (
-            <p className="text-text-secondary text-[10px] text-right mt-2">
-              Completed at {new Date(log.completedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
+            <p className="font-mono text-[10px] text-right pt-2" style={{ color: '#555568' }}>
+              {new Date(log.completedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
             </p>
           )}
         </div>
@@ -105,21 +108,17 @@ export default function WorkoutHistory({ appData }) {
   if (sortedSessions.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 space-y-3">
-        <Dumbbell size={40} className="text-text-secondary opacity-40" />
-        <p className="text-text-secondary text-sm text-center">
-          No completed workouts yet.
-        </p>
-        <p className="text-text-secondary text-xs text-center">
-          Complete a session from the Today tab to see it here.
-        </p>
+        <Dumbbell size={40} style={{ color: '#252D3B' }} />
+        <p className="text-sm" style={{ color: '#555568' }}>No completed workouts yet.</p>
+        <p className="text-xs" style={{ color: '#555568' }}>Complete a session from the Today tab.</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-3">
-      <p className="text-text-secondary text-xs px-1">
-        {sortedSessions.length} completed session{sortedSessions.length !== 1 ? 's' : ''}
+      <p className="font-mono text-xs px-1" style={{ color: '#555568' }}>
+        {sortedSessions.length} session{sortedSessions.length !== 1 ? 's' : ''}
       </p>
       {sortedSessions.map(([dateStr, log]) => (
         <SessionEntry key={dateStr} dateStr={dateStr} log={log} />

@@ -1,11 +1,31 @@
 import { useState, useCallback, useMemo } from 'react';
-import { Sun, Moon, Coffee } from 'lucide-react';
+import { Coffee } from 'lucide-react';
 import PageContainer from '../layout/PageContainer';
 import ExerciseCard from './ExerciseCard';
 import SessionSummary from './SessionSummary';
 import { PROGRAM_DATA, SCHEDULE } from '../../data/programData';
 import { useProgramSchedule, getDateString } from '../../hooks/useProgramSchedule';
 import { useRestTimer } from '../../hooks/useRestTimer';
+
+function previousSetsForExercise(exerciseName, workoutLogs, currentCycle, todayStr) {
+  const entries = Object.entries(workoutLogs || {})
+    .filter(([date, log]) => date !== todayStr && log.completedAt)
+    .sort((a, b) => b[0].localeCompare(a[0]));
+
+  for (const [, log] of entries) {
+    const cycleParts = log.cycle?.match(/\d+/);
+    const logCycle = cycleParts ? Number(cycleParts[0]) : null;
+    if (logCycle !== currentCycle) continue;
+    const match = log.exercises?.find((e) => e.name === exerciseName);
+    if (match?.sets?.some((s) => s.completed)) return match.sets;
+  }
+
+  for (const [, log] of entries) {
+    const match = log.exercises?.find((e) => e.name === exerciseName);
+    if (match?.sets?.some((s) => s.completed)) return match.sets;
+  }
+  return null;
+}
 
 export default function TodayPage({ appData, onSaveWorkoutLog }) {
   const { programStartDate } = appData.settings;
@@ -14,7 +34,7 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
   const restTimer = useRestTimer();
   const [activeTimerExercise, setActiveTimerExercise] = useState(null);
 
-  const { dayInfo, currentCycle, weekInCycle, isDeloadWeek, isRestDay, programStarted } = schedule;
+  const { dayInfo, currentCycle, weekInCycle, isDeloadWeek, isRestDay } = schedule;
 
   const exercises = useMemo(() => {
     if (isRestDay || !dayInfo?.workout) return [];
@@ -38,10 +58,12 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
       week: weekInCycle,
       exercises: allExercises.map((ex) => ({
         name: ex.name,
-        sets: Array.from({ length: ex.sets }, () => ({
+        sets: Array.from({ length: ex.sets }, (_, i) => ({
           weight: null,
           reps: null,
           completed: false,
+          setNumber: i + 1,
+          timestamp: null,
         })),
       })),
     };
@@ -49,21 +71,9 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
 
   const isFinished = !!workoutLog.completedAt;
 
-  // Get previous week's data for ghost text
-  const previousLog = useMemo(() => {
-    const prevDate = new Date();
-    prevDate.setDate(prevDate.getDate() - 7);
-    const prevStr = getDateString(prevDate);
-    return appData.workoutLogs[prevStr];
-  }, [appData.workoutLogs]);
-
   const getPreviousSets = useCallback(
-    (exerciseName) => {
-      if (!previousLog) return null;
-      const prevEx = previousLog.exercises?.find((e) => e.name === exerciseName);
-      return prevEx?.sets || null;
-    },
-    [previousLog]
+    (exerciseName) => previousSetsForExercise(exerciseName, appData.workoutLogs, currentCycle, todayStr),
+    [appData.workoutLogs, currentCycle, todayStr]
   );
 
   const updateSet = useCallback(
@@ -80,8 +90,7 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
             }),
           };
         });
-        const dateStr = getDateString();
-        onSaveWorkoutLog(dateStr, next);
+        onSaveWorkoutLog(getDateString(), next);
         return next;
       });
     },
@@ -99,7 +108,12 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
             ...ex,
             sets: ex.sets.map((s, si) => {
               if (si !== setIndex) return s;
-              return { ...s, completed: !s.completed };
+              const nowCompleted = !s.completed;
+              return {
+                ...s,
+                completed: nowCompleted,
+                timestamp: nowCompleted ? new Date().toISOString() : null,
+              };
             }),
           };
         });
@@ -110,8 +124,7 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
           setActiveTimerExercise(exerciseName);
         }
 
-        const dateStr = getDateString();
-        onSaveWorkoutLog(dateStr, next);
+        onSaveWorkoutLog(getDateString(), next);
         return next;
       });
     },
@@ -134,10 +147,12 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
     return (
       <PageContainer>
         <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-          <Coffee size={48} className="mb-4 text-accent" />
-          <h2 className="text-2xl font-bold text-text-primary">Rest Day</h2>
-          <p className="mt-2 text-sm text-text-secondary">{dayName}, {dateStr}</p>
-          <p className="mt-4 text-sm text-text-secondary">
+          <Coffee size={48} style={{ color: '#E8A838' }} />
+          <h2 className="font-display mt-4 text-3xl font-bold uppercase tracking-wide" style={{ color: '#F0F0F5' }}>
+            Rest Day
+          </h2>
+          <p className="mt-2 text-sm" style={{ color: '#8B8FA3' }}>{dayName}, {dateStr}</p>
+          <p className="mt-4 text-sm" style={{ color: '#555568' }}>
             Recovery is when growth happens. Eat well, sleep more, hydrate.
           </p>
         </div>
@@ -149,32 +164,57 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
 
   return (
     <PageContainer>
-      {/* Header */}
       <div className="px-4 pb-3 pt-4">
-        <p className="text-xs font-medium text-text-secondary">{dayName}, {dateStr}</p>
-        <h1 className="mt-1 text-xl font-bold text-text-primary">
+        <p className="font-mono text-[10px] font-medium tracking-wider uppercase" style={{ color: '#555568' }}>
+          {dayName}, {dateStr}
+        </p>
+        <h1 className="font-display mt-1 text-2xl font-bold uppercase tracking-wide" style={{ color: '#F0F0F5' }}>
           {dayInfo?.workout || 'No Session'}
-          <span className="ml-2 text-sm font-medium text-accent">{dayInfo?.focus}</span>
+          <span className="ml-2 text-sm font-semibold normal-case tracking-normal" style={{ color: '#E8A838' }}>
+            {dayInfo?.focus}
+          </span>
         </h1>
         <div className="mt-2 flex gap-2">
-          <span className="rounded-md bg-info/20 px-2.5 py-1 text-xs font-semibold text-info-light">
+          <span
+            className="font-display rounded px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider"
+            style={{
+              color: '#58A6FF',
+              background: 'rgba(88, 166, 255, 0.1)',
+              border: '1px solid rgba(88, 166, 255, 0.2)',
+            }}
+          >
             Cycle {currentCycle}
           </span>
-          <span className="rounded-md bg-bg-card px-2.5 py-1 text-xs font-semibold text-text-secondary">
+          <span
+            className="font-display rounded px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider"
+            style={{
+              color: '#8B8FA3',
+              background: 'rgba(139, 143, 163, 0.1)',
+              border: '1px solid rgba(139, 143, 163, 0.15)',
+            }}
+          >
             Week {weekInCycle}
           </span>
           {isDeloadWeek && (
-            <span className="rounded-md bg-accent/20 px-2.5 py-1 text-xs font-bold text-accent">
+            <span
+              className="font-display rounded px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider"
+              style={{
+                color: '#E8A838',
+                background: 'rgba(232, 168, 56, 0.12)',
+                border: '1px solid rgba(232, 168, 56, 0.25)',
+              }}
+            >
               DELOAD
             </span>
           )}
         </div>
         {isDeloadWeek && (
-          <p className="mt-2 text-xs text-accent/80">50-60% weight, 2 sets per exercise</p>
+          <p className="mt-2 text-xs" style={{ color: 'rgba(232, 168, 56, 0.7)' }}>
+            50-60% weight, 2 sets per exercise
+          </p>
         )}
       </div>
 
-      {/* Main Exercises */}
       {exercises.map((ex, i) => {
         const globalIdx = exerciseGlobalIndex++;
         return (
@@ -191,13 +231,14 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
         );
       })}
 
-      {/* Abs Section */}
       {absExercises.length > 0 && (
         <>
-          <div className="mx-4 mb-3 mt-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-accent">
-              ABS — Lower Abs & Obliques
+          <div className="mx-4 mb-3 mt-5 flex items-center gap-3">
+            <div className="h-px flex-1" style={{ background: 'rgba(232, 168, 56, 0.2)' }} />
+            <h2 className="font-display text-[11px] font-bold uppercase tracking-[0.15em]" style={{ color: '#E8A838' }}>
+              ABS
             </h2>
+            <div className="h-px flex-1" style={{ background: 'rgba(232, 168, 56, 0.2)' }} />
           </div>
           {absExercises.map((ex, i) => {
             const globalIdx = exerciseGlobalIndex++;
@@ -219,7 +260,6 @@ export default function TodayPage({ appData, onSaveWorkoutLog }) {
 
       <div className="h-32" />
 
-      {/* Session Summary Footer */}
       {allExercises.length > 0 && (
         <SessionSummary
           exercises={allExercises}

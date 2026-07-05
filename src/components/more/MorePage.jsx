@@ -23,41 +23,20 @@ export default function MorePage({
   };
 
   const sections = [
-    {
-      key: 'nutrition',
-      title: 'Nutrition Guide',
-      content: <NutritionGuide />,
-    },
-    {
-      key: 'checklist',
-      title: 'Weekly Checklist',
-      content: (
-        <WeeklyChecklist appData={appData} onSaveChecklist={onSaveChecklist} />
-      ),
-    },
-    {
-      key: 'settings',
-      title: 'Settings',
-      content: (
-        <Settings
-          appData={appData}
-          onUpdateSettings={onUpdateSettings}
-          onExportData={onExportData}
-          onImportData={onImportData}
-          onClearData={onClearData}
-        />
-      ),
-    },
-    {
-      key: 'about',
-      title: 'About',
-      content: <p className="text-sm text-text-secondary">{ABOUT_TEXT}</p>,
-    },
+    { key: 'nutrition', title: 'Nutrition Guide', content: <NutritionGuide /> },
+    { key: 'checklist', title: 'Weekly Checklist', content: <WeeklyChecklist appData={appData} onSaveChecklist={onSaveChecklist} /> },
+    { key: 'settings', title: 'Settings', content: <Settings appData={appData} onUpdateSettings={onUpdateSettings} onExportData={onExportData} onImportData={onImportData} onClearData={onClearData} /> },
+    { key: 'about', title: 'About', content: <p className="text-sm" style={{ color: '#8B8FA3' }}>{ABOUT_TEXT}</p> },
   ];
 
   return (
     <PageContainer>
-      <div className="space-y-3 p-4">
+      <div className="px-4 pt-4 pb-2">
+        <h1 className="font-display text-2xl font-bold uppercase tracking-wide" style={{ color: '#F0F0F5' }}>
+          More
+        </h1>
+      </div>
+      <div className="space-y-3 px-4 pb-8">
         {sections.map(({ key, title, content }) => {
           const isOpen = open[key];
           const Chevron = isOpen ? ChevronUp : ChevronDown;
@@ -66,15 +45,25 @@ export default function MorePage({
             <div key={key}>
               <button
                 onClick={() => toggle(key)}
-                className="flex w-full items-center justify-between rounded-lg border border-border bg-bg-card p-4"
+                className="flex w-full items-center justify-between rounded-lg p-4 card-shadow"
+                style={{
+                  background: 'var(--color-surface)',
+                  border: '1px solid var(--color-border-subtle)',
+                }}
               >
-                <span className="text-base font-semibold text-text-primary">
+                <span className="font-display text-base font-bold uppercase tracking-wider" style={{ color: '#F0F0F5' }}>
                   {title}
                 </span>
-                <Chevron size={20} className="text-text-secondary" />
+                <Chevron size={18} style={{ color: '#555568' }} />
               </button>
               {isOpen && (
-                <div className="mt-2 rounded-lg border border-border bg-bg-card p-4">
+                <div
+                  className="mt-2 rounded-lg p-4 card-shadow"
+                  style={{
+                    background: 'var(--color-surface)',
+                    border: '1px solid var(--color-border-subtle)',
+                  }}
+                >
                   {content}
                 </div>
               )}

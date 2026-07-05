@@ -25,15 +25,7 @@ function Sparkline({ data }) {
 
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="flex-shrink-0">
-      <polyline
-        points={points}
-        fill="none"
-        stroke="currentColor"
-        className="text-accent"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <polyline points={points} fill="none" stroke="#E8A838" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -51,47 +43,48 @@ function EpleyCalculator({ onSave }) {
   }, [calcWeight, calcReps]);
 
   return (
-    <div className="mt-3 p-3 bg-bg-primary rounded-lg space-y-2">
-      <div className="flex items-center gap-2 text-text-secondary text-xs font-medium">
+    <div className="mt-3 rounded-lg p-3 space-y-2" style={{ background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)' }}>
+      <div className="flex items-center gap-2 text-xs font-medium" style={{ color: '#8B8FA3' }}>
         <Calculator size={14} />
-        Epley 1RM Calculator
+        <span className="font-display uppercase tracking-wider">Epley 1RM</span>
       </div>
       <div className="flex gap-2 items-end">
         <div className="flex-1 space-y-1">
-          <label className="text-text-secondary text-xs">Weight</label>
+          <label className="font-display text-[9px] font-bold uppercase tracking-wider" style={{ color: '#555568' }}>Weight</label>
           <input
-            type="number"
+            type="text"
             inputMode="decimal"
             value={calcWeight}
             onChange={(e) => setCalcWeight(e.target.value)}
             placeholder="0"
-            className="w-full h-11 rounded-lg border border-border bg-bg-input text-text-primary text-center font-medium"
-            style={{ fontSize: '16px' }}
+            className="font-mono w-full h-11 rounded-lg text-center font-medium"
+            style={{ fontSize: 16, background: 'var(--color-void)', border: '1px solid var(--color-border-subtle)', color: '#F0F0F5', outline: 'none' }}
           />
         </div>
         <div className="flex-1 space-y-1">
-          <label className="text-text-secondary text-xs">Reps</label>
+          <label className="font-display text-[9px] font-bold uppercase tracking-wider" style={{ color: '#555568' }}>Reps</label>
           <input
-            type="number"
+            type="text"
             inputMode="decimal"
             value={calcReps}
             onChange={(e) => setCalcReps(e.target.value)}
             placeholder="0"
-            className="w-full h-11 rounded-lg border border-border bg-bg-input text-text-primary text-center font-medium"
-            style={{ fontSize: '16px' }}
+            className="font-mono w-full h-11 rounded-lg text-center font-medium"
+            style={{ fontSize: 16, background: 'var(--color-void)', border: '1px solid var(--color-border-subtle)', color: '#F0F0F5', outline: 'none' }}
           />
         </div>
       </div>
       {estimated != null && (
-        <div className="flex items-center justify-between">
-          <p className="text-text-primary text-sm font-semibold">
-            Est. 1RM = <span className="text-accent">{estimated} lbs</span>
+        <div className="flex items-center justify-between pt-1">
+          <p className="font-mono text-sm font-bold" style={{ color: '#F0F0F5' }}>
+            1RM = <span style={{ color: '#E8A838' }}>{estimated} lbs</span>
           </p>
           <button
             onClick={() => onSave(estimated)}
-            className="px-4 py-2 rounded-lg bg-accent text-bg-primary text-xs font-semibold"
+            className="font-display rounded-lg px-4 py-2 text-[10px] font-bold uppercase tracking-wider"
+            style={{ background: '#E8A838', color: '#06080C' }}
           >
-            Save to Week
+            Save
           </button>
         </div>
       )}
@@ -121,53 +114,47 @@ function LiftRow({ liftName, weekData, currentWeek, onSave }) {
   };
 
   return (
-    <div className="bg-bg-card rounded-xl overflow-hidden">
-      <button
-        onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between p-4"
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="text-text-primary font-medium text-sm truncate">{liftName}</span>
-        </div>
-        <div className="flex items-center gap-3 flex-shrink-0">
+    <div
+      className="overflow-hidden rounded-lg card-shadow"
+      style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-subtle)' }}
+    >
+      <button onClick={() => setExpanded(!expanded)} className="w-full flex items-center justify-between p-4">
+        <span className="text-sm font-semibold truncate" style={{ color: '#F0F0F5' }}>{liftName}</span>
+        <div className="flex items-center gap-3 shrink-0">
           {latestValue && (
-            <span className="text-accent font-semibold text-sm">{latestValue.value} lbs</span>
+            <span className="font-mono text-sm font-bold" style={{ color: '#E8A838' }}>{latestValue.value}</span>
           )}
-          {expanded ? (
-            <ChevronUp size={18} className="text-text-secondary" />
-          ) : (
-            <ChevronDown size={18} className="text-text-secondary" />
-          )}
+          {expanded
+            ? <ChevronUp size={18} style={{ color: '#555568' }} />
+            : <ChevronDown size={18} style={{ color: '#555568' }} />
+          }
         </div>
       </button>
 
       {expanded && (
-        <div className="px-4 pb-4 space-y-3">
-          {/* Sparkline */}
-          <div className="flex items-center justify-between">
-            <span className="text-text-secondary text-xs">Trend</span>
+        <div className="px-4 pb-4 space-y-3" style={{ borderTop: '1px solid var(--color-border-subtle)' }}>
+          <div className="flex items-center justify-between pt-2">
+            <span className="font-display text-[10px] font-bold uppercase tracking-wider" style={{ color: '#555568' }}>Trend</span>
             <Sparkline data={data} />
           </div>
 
-          {/* Week inputs */}
           <div className="grid grid-cols-4 gap-2">
             {WEEKS.map((w) => (
               <div key={w} className="space-y-1">
-                <label className="text-text-secondary text-[10px] text-center block">Wk {w}</label>
+                <label className="font-display block text-center text-[9px] font-bold uppercase" style={{ color: '#555568' }}>Wk {w}</label>
                 <input
-                  type="number"
+                  type="text"
                   inputMode="decimal"
                   value={data[String(w)] ?? ''}
                   onChange={(e) => handleWeekChange(w, e.target.value)}
                   placeholder="—"
-                  className="w-full h-11 rounded-lg border border-border bg-bg-input text-text-primary text-center text-sm font-medium"
-                  style={{ fontSize: '16px' }}
+                  className="font-mono w-full h-11 rounded-lg text-center text-sm font-medium"
+                  style={{ fontSize: 16, background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)', color: '#F0F0F5', outline: 'none' }}
                 />
               </div>
             ))}
           </div>
 
-          {/* Epley Calculator */}
           <EpleyCalculator onSave={handleCalcSave} />
         </div>
       )}
@@ -178,7 +165,6 @@ function LiftRow({ liftName, weekData, currentWeek, onSave }) {
 export default function OneRepMaxTracker({ appData, onSaveOneRepMax }) {
   const oneRepMaxes = appData.oneRepMaxes || {};
 
-  // Determine current week (rough heuristic: latest week with any data, or 1)
   const currentWeek = useMemo(() => {
     let latest = 1;
     Object.values(oneRepMaxes).forEach((liftData) => {
@@ -191,17 +177,11 @@ export default function OneRepMaxTracker({ appData, onSaveOneRepMax }) {
 
   return (
     <div className="space-y-3">
-      <p className="text-text-secondary text-xs px-1">
-        Track your estimated 1-rep max for each lift across 12 weeks.
+      <p className="font-body text-xs px-1" style={{ color: '#555568' }}>
+        Track estimated 1RM across 12 weeks.
       </p>
       {TRACKED_LIFTS.map((lift) => (
-        <LiftRow
-          key={lift}
-          liftName={lift}
-          weekData={oneRepMaxes[lift]}
-          currentWeek={currentWeek}
-          onSave={onSaveOneRepMax}
-        />
+        <LiftRow key={lift} liftName={lift} weekData={oneRepMaxes[lift]} currentWeek={currentWeek} onSave={onSaveOneRepMax} />
       ))}
     </div>
   );

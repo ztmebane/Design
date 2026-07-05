@@ -36,46 +36,58 @@ export default function Settings({
 
   return (
     <div className="space-y-4">
-      {/* Program Start Date */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-text-secondary">
+        <label className="font-display mb-1.5 block text-[10px] font-bold uppercase tracking-wider" style={{ color: '#8B8FA3' }}>
           Program Start Date
         </label>
         <input
           type="date"
           value={appData.settings.programStartDate || ''}
           onChange={handleDateChange}
-          className="h-11 w-full rounded-lg border border-border bg-bg-input px-3 text-sm text-text-primary"
+          className="h-11 w-full rounded-lg px-3 text-sm font-medium"
+          style={{
+            fontSize: 16,
+            background: 'var(--color-raised)',
+            border: '1px solid var(--color-border-subtle)',
+            color: '#F0F0F5',
+            colorScheme: 'dark',
+          }}
         />
       </div>
 
-      {/* Export Data */}
       <button
         onClick={onExportData}
-        className="h-11 w-full rounded-lg bg-info font-semibold text-white"
+        className="font-display h-11 w-full rounded-lg text-sm font-bold uppercase tracking-wider"
+        style={{
+          background: 'rgba(46, 80, 144, 0.15)',
+          color: '#4A70B0',
+          border: '1px solid rgba(46, 80, 144, 0.25)',
+        }}
       >
         Export Data
       </button>
 
-      {/* Import Data */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept=".json"
-        onChange={handleFileChange}
-        className="hidden"
-      />
+      <input ref={fileInputRef} type="file" accept=".json" onChange={handleFileChange} className="hidden" />
       <button
         onClick={handleImportClick}
-        className="h-11 w-full rounded-lg border border-border bg-bg-card font-semibold text-text-primary"
+        className="font-display h-11 w-full rounded-lg text-sm font-bold uppercase tracking-wider"
+        style={{
+          background: 'var(--color-raised)',
+          color: '#F0F0F5',
+          border: '1px solid var(--color-border-subtle)',
+        }}
       >
         Import Data
       </button>
 
-      {/* Clear All Data */}
       <button
         onClick={handleClear}
-        className="h-11 w-full rounded-lg bg-danger font-semibold text-white"
+        className="font-display h-11 w-full rounded-lg text-sm font-bold uppercase tracking-wider"
+        style={{
+          background: 'rgba(255, 69, 58, 0.12)',
+          color: '#FF453A',
+          border: '1px solid rgba(255, 69, 58, 0.25)',
+        }}
       >
         Clear All Data
       </button>

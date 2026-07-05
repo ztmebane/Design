@@ -34,7 +34,6 @@ export default function BodyMetrics({ appData, onSaveBodyMetrics }) {
     onSaveBodyMetrics(selectedWeek, { ...form, date: form.date || new Date().toISOString().slice(0, 10) });
   };
 
-  // Chart data
   const weightData = useMemo(() => {
     const points = [];
     WEEKS.forEach((w) => {
@@ -74,124 +73,104 @@ export default function BodyMetrics({ appData, onSaveBodyMetrics }) {
 
   return (
     <div className="space-y-4">
-      {/* Week selector */}
-      <div ref={scrollRef} className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+      <div ref={scrollRef} className="flex gap-2 overflow-x-auto pb-2 smooth-scroll">
         {WEEKS.map((w) => (
           <button
             key={w}
             onClick={() => setSelectedWeek(w)}
-            className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-              selectedWeek === w
-                ? 'bg-accent text-bg-primary'
-                : 'bg-bg-card text-text-secondary'
-            }`}
+            className="font-display shrink-0 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-wider transition-colors"
+            style={selectedWeek === w
+              ? { background: '#E8A838', color: '#06080C' }
+              : { background: 'var(--color-surface)', color: '#8B8FA3', border: '1px solid var(--color-border-subtle)' }
+            }
           >
             Wk {w}
           </button>
         ))}
       </div>
 
-      {/* Form */}
-      <div className="bg-bg-card rounded-xl p-4 space-y-3">
-        <h3 className="text-text-primary font-semibold text-base">Week {selectedWeek} Measurements</h3>
+      <div className="rounded-lg p-4 card-shadow" style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-subtle)' }}>
+        <h3 className="font-display text-base font-bold uppercase" style={{ color: '#F0F0F5' }}>
+          Week {selectedWeek}
+        </h3>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 mt-3">
           {METRIC_FIELDS.map((field) => (
             <div key={field.key} className="space-y-1">
-              <label className="text-text-secondary text-xs font-medium">
+              <label className="font-display text-[10px] font-bold uppercase tracking-wider" style={{ color: '#555568' }}>
                 {field.label} ({field.unit})
               </label>
               <input
-                type="number"
+                type="text"
                 inputMode="decimal"
                 placeholder={field.placeholder}
                 value={form[field.key] ?? ''}
                 onChange={(e) => handleChange(field.key, e.target.value)}
-                className="w-full h-11 rounded-lg border border-border bg-bg-input text-text-primary text-center font-medium"
-                style={{ fontSize: '16px' }}
+                className="font-mono w-full h-11 rounded-lg text-center font-medium"
+                style={{ fontSize: 16, background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)', color: '#F0F0F5', outline: 'none' }}
               />
             </div>
           ))}
         </div>
 
-        <div className="space-y-1">
-          <label className="text-text-secondary text-xs font-medium">Notes</label>
+        <div className="mt-3 space-y-1">
+          <label className="font-display text-[10px] font-bold uppercase tracking-wider" style={{ color: '#555568' }}>Notes</label>
           <input
             type="text"
             placeholder="Optional notes..."
             value={form.notes ?? ''}
             onChange={(e) => handleChange('notes', e.target.value)}
-            className="w-full h-11 rounded-lg border border-border bg-bg-input text-text-primary px-3 font-medium"
-            style={{ fontSize: '16px' }}
+            className="font-body w-full h-11 rounded-lg px-3 font-medium"
+            style={{ fontSize: 16, background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)', color: '#F0F0F5', outline: 'none' }}
           />
         </div>
 
         <button
           onClick={handleSave}
-          className="w-full h-11 rounded-lg bg-accent text-bg-primary font-semibold text-sm"
+          className="font-display mt-3 w-full h-11 rounded-lg text-sm font-bold uppercase tracking-wider"
+          style={{ background: '#E8A838', color: '#06080C' }}
         >
           Save Week {selectedWeek}
         </button>
       </div>
 
-      {/* Weight Chart */}
-      <div className="bg-bg-card rounded-xl p-4 space-y-2">
-        <h3 className="text-text-primary font-semibold text-base">Body Weight Trend</h3>
+      <div className="rounded-lg p-4 card-shadow" style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-subtle)' }}>
+        <h3 className="font-display text-base font-bold uppercase" style={{ color: '#F0F0F5' }}>Weight Trend</h3>
 
         {weightData.length < 2 ? (
-          <p className="text-text-secondary text-sm text-center py-8">
-            Log weight for at least 2 weeks to see a trend chart.
+          <p className="text-sm text-center py-8" style={{ color: '#555568' }}>
+            Log weight for at least 2 weeks to see a trend.
           </p>
         ) : (
-          <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full" style={{ height: '200px' }}>
-            {/* Y-axis labels */}
-            <text x={padX - 4} y={padY} className="fill-text-secondary" fontSize="10" textAnchor="end" dominantBaseline="middle">
+          <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full mt-2" style={{ height: '200px' }}>
+            <text x={padX - 4} y={padY} fontSize="10" textAnchor="end" dominantBaseline="middle" fill="#555568">
               {Math.round(maxW)}
             </text>
-            <text x={padX - 4} y={chartHeight - padY} className="fill-text-secondary" fontSize="10" textAnchor="end" dominantBaseline="middle">
+            <text x={padX - 4} y={chartHeight - padY} fontSize="10" textAnchor="end" dominantBaseline="middle" fill="#555568">
               {Math.round(minW)}
             </text>
-
-            {/* Grid lines */}
-            <line x1={padX} y1={padY} x2={chartWidth - padX} y2={padY} stroke="currentColor" className="text-border" strokeWidth="0.5" />
-            <line x1={padX} y1={chartHeight - padY} x2={chartWidth - padX} y2={chartHeight - padY} stroke="currentColor" className="text-border" strokeWidth="0.5" />
-
-            {/* X-axis week labels */}
+            <line x1={padX} y1={padY} x2={chartWidth - padX} y2={padY} stroke="#252D3B" strokeWidth="0.5" />
+            <line x1={padX} y1={chartHeight - padY} x2={chartWidth - padX} y2={chartHeight - padY} stroke="#252D3B" strokeWidth="0.5" />
             {[1, 4, 8, 12].map((w) => {
               const x = padX + ((w - 1) / 11) * (chartWidth - padX * 2);
-              return (
-                <text key={w} x={x} y={chartHeight - 4} className="fill-text-secondary" fontSize="10" textAnchor="middle">
-                  W{w}
-                </text>
-              );
+              return <text key={w} x={x} y={chartHeight - 4} fontSize="10" textAnchor="middle" fill="#555568">W{w}</text>;
             })}
-
-            {/* Line */}
-            <polyline
-              points={polylinePoints}
-              fill="none"
-              stroke="currentColor"
-              className="text-accent"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-
-            {/* Data points */}
+            <polyline points={polylinePoints} fill="none" stroke="#E8A838" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             {weightData.map((p) => {
               const [cx, cy] = toSvgPoint(p.week, p.weight).split(',');
-              return <circle key={p.week} cx={cx} cy={cy} r="3" className="fill-accent" />;
+              return <circle key={p.week} cx={cx} cy={cy} r="3" fill="#E8A838" />;
             })}
           </svg>
         )}
 
         {delta != null && (
-          <p className="text-text-secondary text-sm text-center">
-            Week {weightData[0].week}: <span className="text-text-primary font-medium">{firstWeight} lbs</span>
-            {' → '}Current: <span className="text-text-primary font-medium">{lastWeight} lbs</span>
+          <p className="font-mono text-sm text-center mt-2" style={{ color: '#8B8FA3' }}>
+            Wk{weightData[0].week}: <span style={{ color: '#F0F0F5' }}>{firstWeight}</span>
+            {' → '}
+            Now: <span style={{ color: '#F0F0F5' }}>{lastWeight}</span>
             {' '}
-            <span className={delta > 0 ? 'text-red-400' : delta < 0 ? 'text-green-400' : 'text-text-secondary'}>
-              ({delta > 0 ? '+' : ''}{delta.toFixed(1)} lbs)
+            <span style={{ color: delta > 0 ? '#34C759' : delta < 0 ? '#FF453A' : '#555568' }}>
+              ({delta > 0 ? '+' : ''}{delta.toFixed(1)})
             </span>
           </p>
         )}

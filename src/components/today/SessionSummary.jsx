@@ -22,32 +22,54 @@ export default function SessionSummary({ exercises, loggedExercises, onFinish, i
 
   return (
     <div
-      className="fixed bottom-[62px] left-0 right-0 z-40 border-t border-border bg-bg-card/95 backdrop-blur-sm"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      className="fixed bottom-[56px] left-0 right-0 z-40"
+      style={{
+        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        background: 'rgba(13, 17, 23, 0.92)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+      }}
     >
       <div className="flex items-center justify-between px-4 py-3">
-        <div className="flex gap-4">
+        <div className="flex gap-5">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-text-ghost">Sets</p>
-            <p className="text-sm font-bold text-text-primary">
-              {completedSets}<span className="text-text-secondary">/{totalSets}</span>
+            <p className="font-display text-[9px] font-bold uppercase tracking-[0.12em]" style={{ color: '#555568' }}>
+              Sets
+            </p>
+            <p className="font-mono text-sm font-bold" style={{ color: '#F0F0F5' }}>
+              {completedSets}<span style={{ color: '#555568' }}>/{totalSets}</span>
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-text-ghost">Volume</p>
-            <p className="text-sm font-bold text-text-primary">{volumeStr} lbs</p>
+            <p className="font-display text-[9px] font-bold uppercase tracking-[0.12em]" style={{ color: '#555568' }}>
+              Volume
+            </p>
+            <p className="font-mono text-sm font-bold" style={{ color: '#F0F0F5' }}>{volumeStr} lbs</p>
           </div>
         </div>
         {!isFinished ? (
           <button
             onClick={onFinish}
             disabled={completedSets === 0}
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-bg-primary transition-opacity disabled:opacity-40"
+            className="font-display rounded-lg px-5 py-2.5 text-sm font-bold uppercase tracking-wider transition-opacity disabled:opacity-30"
+            style={{
+              background: '#E8A838',
+              color: '#06080C',
+              boxShadow: '0 0 20px rgba(232, 168, 56, 0.2)',
+            }}
           >
-            Finish Workout
+            FINISH
           </button>
         ) : (
-          <span className="rounded-lg bg-success/20 px-4 py-2 text-sm font-bold text-success">
+          <span
+            className="font-display rounded-lg px-4 py-2 text-sm font-bold uppercase tracking-wider"
+            style={{
+              background: 'rgba(52, 199, 89, 0.12)',
+              color: '#34C759',
+              border: '1px solid rgba(52, 199, 89, 0.2)',
+            }}
+          >
             Completed
           </span>
         )}

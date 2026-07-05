@@ -18,55 +18,57 @@ export default function NutritionGuide() {
 
   return (
     <div className="space-y-6">
-      {/* Daily Targets */}
       <div>
-        <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-text-secondary">
+        <h3 className="font-display mb-3 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: '#8B8FA3' }}>
           Daily Targets
         </h3>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           {Object.entries(stats).map(([key, value]) => (
             <div
               key={key}
-              className="rounded-lg border border-border bg-bg-card p-3"
+              className="rounded-lg p-3"
+              style={{ background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)' }}
             >
-              <p className="text-xs text-text-secondary">{statLabels[key]}</p>
-              <p className="mt-1 text-sm font-semibold text-text-primary">{value}</p>
+              <p className="font-display text-[10px] font-semibold uppercase tracking-wider" style={{ color: '#555568' }}>
+                {statLabels[key]}
+              </p>
+              <p className="font-mono mt-1 text-sm font-bold" style={{ color: '#F0F0F5' }}>{value}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Meal Timing */}
       <div>
-        <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-text-secondary">
+        <h3 className="font-display mb-3 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: '#8B8FA3' }}>
           Meal Timing
         </h3>
         <div className="space-y-2">
           {mealTiming.map((meal, i) => (
             <div
               key={i}
-              className="rounded-lg border border-border bg-bg-card p-3"
+              className="rounded-lg p-3"
+              style={{ background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)' }}
             >
-              <p className="text-sm font-bold text-text-primary">{meal.name}</p>
-              <p className="mt-1 text-sm text-text-secondary">{meal.details}</p>
+              <p className="font-display text-sm font-bold" style={{ color: '#F0F0F5' }}>{meal.name}</p>
+              <p className="mt-1 text-sm" style={{ color: '#8B8FA3' }}>{meal.details}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Supplements */}
       <div>
-        <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-text-secondary">
+        <h3 className="font-display mb-3 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: '#8B8FA3' }}>
           Supplements
         </h3>
         <div className="space-y-2">
           {supplements.map((supp, i) => (
             <div
               key={i}
-              className="rounded-lg border border-border bg-bg-card p-3"
+              className="rounded-lg p-3"
+              style={{ background: 'var(--color-raised)', border: '1px solid var(--color-border-subtle)' }}
             >
-              <p className="text-sm font-bold text-text-primary">{supp.name}</p>
-              <p className="mt-1 text-sm text-text-secondary">{supp.dose}</p>
+              <p className="font-display text-sm font-bold" style={{ color: '#E8A838' }}>{supp.name}</p>
+              <p className="mt-1 text-sm" style={{ color: '#8B8FA3' }}>{supp.dose}</p>
             </div>
           ))}
         </div>

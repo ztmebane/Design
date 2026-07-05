@@ -17,19 +17,30 @@ export default function App() {
     saveBodyMetrics,
     saveOneRepMax,
     saveWeeklyChecklist,
+    updateDailyTargets,
+    toggleFavoriteFood,
+    saveCustomFood,
+    removeCustomFood,
     exportData,
     importData,
     clearData,
   } = useAppData();
 
   return (
-    <div className="relative h-full w-full bg-bg-primary">
+    <div className="relative h-full w-full" style={{ background: 'var(--color-void)' }}>
       {activeTab === 'today' && (
         <TodayPage appData={data} onSaveWorkoutLog={saveWorkoutLog} />
       )}
       {activeTab === 'program' && <ProgramPage />}
       {activeTab === 'food' && (
-        <FoodTrackerPage appData={data} onSaveFoodLog={saveFoodLog} />
+        <FoodTrackerPage
+          appData={data}
+          onSaveFoodLog={saveFoodLog}
+          onUpdateDailyTargets={updateDailyTargets}
+          onToggleFavorite={toggleFavoriteFood}
+          onSaveCustomFood={saveCustomFood}
+          onRemoveCustomFood={removeCustomFood}
+        />
       )}
       {activeTab === 'progress' && (
         <ProgressPage
